@@ -1,0 +1,16 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "ytfyh",
+      "phone": "1231231230",
+      "village": "fhdgjhv",
+      "acres": 4,
+      "crops": [
+        "Rice"
+      ],
+      "passwordHash": "$2a$10$8BoBZhdyeoeRpeEOiylGAuomvkuwLmIRDz5WYtVwGJc1GQCAGQ6bS",
+      "createdAt": "2026-03-13T04:10:16.137Z"
+    }
+  ]
+}

@@ -1,0 +1,537 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --green-deep: #0d5c2e;
+  --green-mid: #1a8a47;
+  --green-bright: #25c263;
+  --green-light: #d4f5e2;
+  --amber: #f5a623;
+  --amber-light: #fff3d6;
+  --sky: #2196f3;
+  --sky-light: #e3f2fd;
+  --soil: #8b5e3c;
+  --soil-light: #f5ede6;
+  --cream: #faf8f3;
+  --dark: #0f1f14;
+  --text-primary: #1a2e1f;
+  --text-secondary: #4a6550;
+  --text-muted: #7a9580;
+  --border: #d8ead2;
+  --card-bg: #ffffff;
+  --shadow-sm: 0 2px 8px rgba(13,92,46,0.08);
+  --shadow-md: 0 4px 20px rgba(13,92,46,0.12);
+  --shadow-lg: 0 8px 40px rgba(13,92,46,0.18);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --content-max-width: 1200px;
+  --sidebar-width: 240px;
+  font-family: 'Sora', 'Noto Sans Devanagari', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body, #root {
+  width: 100%;
+  min-height: 100vh;
+  height: 100%;
+}
+
+body {
+  background: var(--cream);
+  font-family: 'Sora', sans-serif;
+}
+
+/* ================================================================
+   APP SHELL — full-screen responsive layout
+   ================================================================ */
+.app-shell {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+}
+
+.mobile-frame {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.screen-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  scrollbar-width: thin;
+  scrollbar-color: var(--green-light) transparent;
+}
+
+.screen-content::-webkit-scrollbar { width: 6px; }
+.screen-content::-webkit-scrollbar-track { background: transparent; }
+.screen-content::-webkit-scrollbar-thumb { background: var(--green-light); border-radius: 3px; }
+
+/* ================================================================
+   SCREEN & HEADER — responsive
+   ================================================================ */
+.screen { min-height: 100%; background: var(--cream); }
+
+.screen-header {
+  padding: 32px 20px 20px;
+  background: linear-gradient(180deg, var(--green-deep) 0%, var(--green-mid) 100%);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.screen-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 200px;
+  height: 200px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+}
+
+.screen-header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.screen-header p {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.back-btn {
+  background: rgba(255,255,255,0.15);
+  border: none;
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  transition: background 0.2s;
+}
+
+.back-btn:hover { background: rgba(255,255,255,0.25); }
+
+.screen-body { padding: 16px; }
+
+/* ================================================================
+   CARDS
+   ================================================================ */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+/* ================================================================
+   BUTTONS
+   ================================================================ */
+.btn-primary {
+  background: linear-gradient(135deg, var(--green-mid), var(--green-deep));
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 14px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: 'Sora', sans-serif;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.2s;
+  box-shadow: 0 4px 15px rgba(26,138,71,0.3);
+}
+
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,138,71,0.4); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-secondary {
+  background: var(--green-light);
+  color: var(--green-deep);
+  border: 1.5px solid var(--green-bright);
+  border-radius: var(--radius-sm);
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Sora', sans-serif;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover { background: #c2edcf; }
+
+.btn-amber {
+  background: linear-gradient(135deg, var(--amber), #e8941a);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Sora', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+/* ================================================================
+   BADGES
+   ================================================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge-green { background: var(--green-light); color: var(--green-deep); }
+.badge-amber { background: var(--amber-light); color: #b87a10; }
+.badge-red { background: #ffe5e5; color: #c0392b; }
+.badge-blue { background: var(--sky-light); color: #1565c0; }
+
+/* ================================================================
+   FORM ELEMENTS
+   ================================================================ */
+.form-group { margin-bottom: 14px; }
+
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: 'Sora', sans-serif;
+  color: var(--text-primary);
+  background: white;
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.form-input:focus { border-color: var(--green-bright); }
+
+.form-select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: 'Sora', sans-serif;
+  color: var(--text-primary);
+  background: white;
+  outline: none;
+  cursor: pointer;
+}
+
+/* ================================================================
+   STAT ROWS
+   ================================================================ */
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.stat-row:last-child { border-bottom: none; }
+
+.stat-label { font-size: 13px; color: var(--text-secondary); }
+.stat-value { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+
+/* ================================================================
+   PROGRESS BARS
+   ================================================================ */
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s ease;
+}
+
+/* ================================================================
+   ALERTS
+   ================================================================ */
+.alert {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.alert-green { background: var(--green-light); color: var(--green-deep); border-left: 3px solid var(--green-bright); }
+.alert-amber { background: var(--amber-light); color: #7a5200; border-left: 3px solid var(--amber); }
+.alert-red { background: #ffe5e5; color: #7a1010; border-left: 3px solid #e74c3c; }
+.alert-blue { background: var(--sky-light); color: #0d3f7a; border-left: 3px solid var(--sky); }
+
+/* ================================================================
+   TAB BAR / NAV BAR — sticks to bottom
+   ================================================================ */
+.tab-bar {
+  display: flex;
+  background: white;
+  border-top: 1px solid var(--border);
+  padding: 8px 0 16px;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  background: none;
+}
+
+.tab-icon { font-size: 20px; }
+.tab-label { font-size: 9px; font-weight: 600; color: var(--text-muted); font-family: 'Sora', sans-serif; }
+.tab-item.active .tab-label { color: var(--green-mid); }
+.tab-item.active .tab-icon { transform: scale(1.15); }
+
+/* ================================================================
+   ANIMATIONS
+   ================================================================ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.fade-in { animation: fadeInUp 0.4s ease forwards; }
+.pulse { animation: pulse 2s ease infinite; }
+
+/* ================================================================
+   RESPONSIVE GRID HELPERS (used inside screen components)
+   ================================================================ */
+.responsive-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+/* ================================================================
+   DESKTOP (≥768px) — wider layouts, bigger text, centered content
+   ================================================================ */
+@media (min-width: 768px) {
+  .screen-header {
+    padding: 40px 40px 28px;
+  }
+
+  .screen-header h1 {
+    font-size: 28px;
+  }
+
+  .screen-header p {
+    font-size: 15px;
+  }
+
+  .screen-body {
+    padding: 24px 40px;
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .card {
+    padding: 20px;
+    border-radius: var(--radius-lg);
+  }
+
+  .responsive-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .tab-bar {
+    padding: 10px 0 12px;
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+  }
+
+  .tab-icon { font-size: 22px; }
+  .tab-label { font-size: 10px; }
+
+  .btn-primary, .btn-secondary {
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+  }
+}
+
+/* ================================================================
+   LARGE DESKTOP (≥1024px) — 3-column grids, sidebar-width nav
+   ================================================================ */
+@media (min-width: 1024px) {
+  .screen-header {
+    padding: 48px 60px 32px;
+  }
+
+  .screen-header h1 {
+    font-size: 32px;
+  }
+
+  .screen-body {
+    padding: 32px 60px;
+  }
+
+  .responsive-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .card {
+    padding: 24px;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+/* ================================================================
+   XLARGE DESKTOP (≥1440px)
+   ================================================================ */
+@media (min-width: 1440px) {
+  .responsive-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .screen-body {
+    max-width: 1400px;
+  }
+}
+
+/* ================================================================
+   MOBILE-ONLY tweaks (≤480px)
+   ================================================================ */
+@media (max-width: 480px) {
+  .screen-header {
+    padding: 28px 16px 16px;
+  }
+
+  .screen-body {
+    padding: 12px;
+  }
+
+  .home-quick-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
+
+/* ================================================================
+   TABLET+ (≥600px) — Quick grid gets bigger tiles
+   ================================================================ */
+@media (min-width: 600px) {
+  .home-quick-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 14px !important;
+    max-width: 700px;
+  }
+
+  .home-quick-grid > div {
+    padding: 18px 10px !important;
+    border-radius: 18px !important;
+  }
+}
+
+/* ================================================================
+   DESKTOP (≥768px) — Quick grid fills nicely
+   ================================================================ */
+@media (min-width: 768px) {
+  .home-quick-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 16px !important;
+    max-width: 100%;
+  }
+
+  .home-quick-grid > div {
+    padding: 22px 12px !important;
+    border-radius: 18px !important;
+    font-size: 12px;
+  }
+}
+
+/* ================================================================
+   LARGE DESKTOP (≥1024px) — 8-col quick grid
+   ================================================================ */
+@media (min-width: 1024px) {
+  .home-quick-grid {
+    grid-template-columns: repeat(8, 1fr) !important;
+    gap: 14px !important;
+  }
+}
+
